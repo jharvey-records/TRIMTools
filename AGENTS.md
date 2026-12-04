@@ -17,10 +17,10 @@ https://github.com/jvcougs/TRIMTools (default branch `master`).
 ## Ground rules
 
 - **Not our repo.** `origin` is a public fork (https://github.com/jharvey-records/TRIMTools);
-  `upstream` is the author's repo. Work on a branch per change, push branches to `origin`, and
-  offer changes upstream as pull requests to `jvcougs/TRIMTools:master`. Keep `master` a clean
-  copy of upstream's. Do not copy the repo into RecordPoint's Azure DevOps (PS Tools) or
-  anywhere else without the author's permission.
+  `upstream` is the author's repo. The fork has one maintainer: commit and push straight to
+  `master` on `origin`, with no feature branches. Changes worth sharing can be offered upstream
+  as pull requests to `jvcougs/TRIMTools:master`, but only when asked. Do not copy the repo into
+  RecordPoint's Azure DevOps (PS Tools) or anywhere else without the author's permission.
 - **The fork is public.** Never commit customer-specific config, URIs, extracts or logs.
 - **Content Manager is a records system.** Each tool only reads, but the SDK can write. Do not
   add code that saves, modifies or deletes CM objects. Treat anything that opens documents as
