@@ -53,9 +53,23 @@ the released 1.0.0.4 build). The `HP.HPTRIM.SDK` reference points at
 `HintPath`. If the solution sits elsewhere, or CM is installed somewhere else, fix the
 reference. Build against the SDK of the CM version you will run it on.
 
-**Known issue:** at the current `master`, `GetDisposition` in `AuditHistory.cs` uses a variable
-`h` that is not in scope, so the project does not compile until that unused method is removed
-or fixed. The 1.0.0.4 release build does not contain it.
+### Without Visual Studio
+
+The code sticks to C# 5, so it also builds with the compiler that ships with .NET Framework 4.x,
+which is useful on a CM server that has no Visual Studio. None of the NuGet packages are needed.
+From the `TRIMAuditExtract` folder in PowerShell:
+
+```powershell
+$cm = "C:\Program Files\Micro Focus\Content Manager"
+& C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:exe /platform:x64 `
+  /out:bin\TRIMAuditExtract.exe /r:"$cm\HP.HPTRIM.SDK.dll" /r:System.Configuration.dll `
+  Program.cs AuditHistory.cs ConfigTools.cs Properties\AssemblyInfo.cs
+copy "$cm\HP.HPTRIM.SDK.dll" bin\
+copy App.config bin\TRIMAuditExtract.exe.config
+```
+
+`HP.HPTRIM.SDK.dll` must sit beside the exe (it is not in the GAC), or the exe fails at start
+with `FileNotFoundException`. Edit `bin\TRIMAuditExtract.exe.config` before running.
 
 ## Run
 

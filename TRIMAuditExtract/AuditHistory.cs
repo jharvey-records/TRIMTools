@@ -39,14 +39,6 @@ namespace TRIMAuditExtract
             srAuditInputfile.Close();
         }
 
-        static void GetDisposition(string szRecUri, StreamWriter outfile)
-        {
-            Record hrec = h.Record;
-            string disposition = hrec.Disposition.ToString();
-            string dispositionChangedDate = hrec.DispositionChangedDate.ToString();
-            string disposalDate = hrec.DisposalDate.ToString();
-
-        }
         static void GetFullHistory(string szRecUri, StreamWriter swRecAuditOutfile)
         {
             TrimMainObjectSearch srch = new TrimMainObjectSearch(_db, BaseObjectTypes.History);
@@ -74,7 +66,7 @@ namespace TRIMAuditExtract
                     string strEvent = hs; // hs.Substring(0, hs.IndexOf(" - "));
 
                     Location lub = h.LastUpdatedBy;
-                    string lubName = lub?.Name;
+                    string lubName = (lub == null) ? null : lub.Name;
                     string strUpdater = SanitiseFieldValue(lubName);
                     string strDateUpdated = h.LastUpdatedOn.ToString();
 
